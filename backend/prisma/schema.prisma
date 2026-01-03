@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Character {
+  id                        Int      @id @default(autoincrement())
+  name                      String
+  race                      String
+  customRaceDescription     String?
+  age                       Int?
+  gender                    String?
+  class                     String?
+  personalityTraits         String   // JSON array
+  personalityFears          String   // JSON array
+  personalityGoals          String   // JSON array
+  personalityFlaws          String   // JSON array
+  narrativeStyle            String
+  baseStory                 String?
+  generatedStory            String
+  createdAt                 DateTime @default(now())
